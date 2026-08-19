@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* =========================
+   BETTING SCREEN
+========================= */
+
+#betScreen {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #111, #333);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+#betScreen h1 {
+  font-size: 50px;
+  margin: 10px;
+}
+
+#money {
+  font-size: 28px;
+  color: gold;
+}
+
+#betAmount {
+  font-size: 20px;
+  padding: 10px;
+  width: 150px;
+  border-radius: 10px;
+  border: none;
+  text-align: center;
+}
+
+.betCars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  max-width: 1200px;
+  margin: 25px auto;
+}
+
+.betCar {
+  background: #222;
+  border: 3px solid white;
+  border-radius: 15px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.betCar:hover {
+  transform: scale(1.05);
+  background: #444;
+}
+
+.betCar img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.betCar h2 {
+  margin: 5px;
+}
+
+.odds {
+  color: gold;
+  font-weight: bold;
+}
+
+
+/* =========================
+   RACE SCREEN
+========================= */
+
+#race {
+  display: none;
+  height: 100vh;
+  background: skyblue;
+}
+
+#race h1 {
+  text-align: center;
+  font-size: 45px;
+}
+
+.racetrack {
+  position: relative;
+  height: 620px;
+  background: #333;
+  border-top: 10px solid white;
+  border-bottom: 10px solid white;
+}
+
+.lane {
+  position: relative;
+  height: 60px;
+  border-bottom: 2px dashed white;
+}
+
+.car {
+  position: absolute;
+  width: 110px;
+  height: 45px;
+  object-fit: cover;
+  top: 7px;
+  left: -130px;
+  border-radius: 8px;
+}
+
+.finish {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  width: 25px;
+  height: 100%;
+
+  background:
+    repeating-conic-gradient(
+      black 0% 25%,
+      white 0% 50%
+    ) 50% / 20px 20px;
+}
+
+
+/* =========================
+   VICTORY SCREEN
+========================= */
+
+#victory {
+  display: none;
+  height: 100vh;
+  background: linear-gradient(135deg, gold, orange, yellow);
+  text-align: center;
+  padding-top: 30px;
+}
+
+#victory h1 {
+  font-size: 60px;
+  margin: 10px;
+}
+
+#result {
+  font-size: 25px;
+  margin: 10px;
+}
+
+/* SMALLER WINNING CAR */
+
+#winningCar {
+  width: 250px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin: 10px;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================
+     BETTING SCREEN
+========================= -->
+
+<div id="betScreen">
+
+  <h1>🏁 MEGA CAR RACE 🏁</h1>
+
+  <div id="money">
+    💰 Money: $<span id="moneyAmount">100</span>
+  </div>
+
+  <p>Choose your car and enter your bet!</p>
+
+  <input
+    id="betAmount"
+    type="number"
+    min="1"
+    value="10"
+    placeholder="Bet amount"
+  >
+
+  <div class="betCars">
+
+    <div class="betCar" onclick="placeBet(0)">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70">
+      <h2>CAR 1</h2>
+      <div class="odds">2×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(1)">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7">
+      <h2>CAR 2</h2>
+      <div class="odds">3×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(2)">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d">
+      <h2>CAR 3</h2>
+      <div class="odds">4×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(3)">
+      <img src="https://images.unsplash.com/photo-1542362567-b07e54358753">
+      <h2>CAR 4</h2>
+      <div class="odds">5×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(4)">
+      <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d">
+      <h2>CAR 5</h2>
+      <div class="odds">6×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(5)">
+      <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a">
+      <h2>CAR 6</h2>
+      <div class="odds">7×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(6)">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d">
+      <h2>CAR 7</h2>
+      <div class="odds">8×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(7)">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8">
+      <h2>CAR 8</h2>
+      <div class="odds">10×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(8)">
+      <img src="https://images.unsplash.com/photo-1504215680853-026ed2a45def">
+      <h2>CAR 9</h2>
+      <div class="odds">12×</div>
+    </div>
+
+    <div class="betCar" onclick="placeBet(9)">
+      <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c">
+      <h2>CAR 10</h2>
+      <div class="odds">15×</div>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     RACE SCREEN
+========================= -->
+
+<div id="race">
+
+  <h1>🏁 RACE!!! 🏁</h1>
+
+  <div class="racetrack">
+
+    <div class="lane">
+      <img id="car1" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car2" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car3" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car4" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car5" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car6" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car7" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car8" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car9" class="car">
+    </div>
+
+    <div class="lane">
+      <img id="car10" class="car">
+    </div>
+
+    <div class="finish"></div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     VICTORY SCREEN
+========================= -->
+
+<div id="victory">
+
+  <h1 id="victoryTitle"></h1>
+
+  <p id="result"></p>
+
+  <img id="winningCar">
+
+  <button onclick="goBetting()">
+    🔄 BET AGAIN
+  </button>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CAR DATA
+========================= */
+
+const images = [
+
+  "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+
+  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7",
+
+  "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d",
+
+  "https://images.unsplash.com/photo-1542362567-b07e54358753",
+
+  "https://images.unsplash.com/photo-1553440569-bcc63803a83d",
+
+  "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a",
+
+  "https://images.unsplash.com/photo-1552519507-da3b142c6e3d",
+
+  "https://images.unsplash.com/photo-1494976388531-d1058494cdd8",
+
+  "https://images.unsplash.com/photo-1504215680853-026ed2a45def",
+
+  "https://images.unsplash.com/photo-1511919884226-fd3cad34687c"
+
+];
+
+const odds = [
+  2, 3, 4, 5, 6,
+  7, 8, 10, 12, 15
+];
+
+let money = 100;
+let chosenCar = 0;
+let bet = 0;
+
+
+/* =========================
+   LOAD CAR IMAGES
+========================= */
+
+for (let i = 0; i < 10; i++) {
+
+  document.getElementById(
+    "car" + (i + 1)
+  ).src = images[i];
+
+}
+
+
+/* =========================
+   PLACE BET
+========================= */
+
+function placeBet(carNumber) {
+
+  bet = Number(
+    document.getElementById("betAmount").value
+  );
+
+  if (bet <= 0) {
+
+    alert("Enter a valid bet!");
+
+    return;
+
+  }
+
+  if (bet > money) {
+
+    alert("You don't have enough money!");
+
+    return;
+
+  }
+
+  chosenCar = carNumber;
+
+  money -= bet;
+
+  document.getElementById(
+    "moneyAmount"
+  ).textContent = money;
+
+  document.getElementById(
+    "betScreen"
+  ).style.display = "none";
+
+  document.getElementById(
+    "race"
+  ).style.display = "block";
+
+  startRace();
+
+}
+
+
+/* =========================
+   START RACE
+========================= */
+
+function startRace() {
+
+  /*
+    Weighted random winner.
+    Lower odds = better chance.
+  */
+
+  let weights = odds.map(
+    x => 1 / x
+  );
+
+  let total = weights.reduce(
+    (a, b) => a + b,
+    0
+  );
+
+  let random =
+    Math.random() * total;
+
+  let winner = 0;
+
+  for (
+    let i = 0;
+    i < weights.length;
+    i++
+  ) {
+
+    random -= weights[i];
+
+    if (random <= 0) {
+
+      winner = i;
+
+      break;
+
+    }
+
+  }
+
+
+  /* Reset every car */
+
+  for (let i = 0; i < 10; i++) {
+
+    const car =
+      document.getElementById(
+        "car" + (i + 1)
+      );
+
+    car.style.transition = "none";
+
+    car.style.left = "-130px";
+
+  }
+
+
+  /* Start the race */
+
+  setTimeout(() => {
+
+    for (let i = 0; i < 10; i++) {
+
+      const car =
+        document.getElementById(
+          "car" + (i + 1)
+        );
+
+      let speed;
+
+      if (i === winner) {
+
+        speed = 3;
+
+      } else {
+
+        speed =
+          3.2 + Math.random() * 2;
+
+      }
+
+      car.style.transition =
+        `left ${speed}s linear`;
+
+      car.style.left =
+        "calc(100% - 130px)";
+
+    }
+
+  }, 300);
+
+
+  /* Show result */
+
+  setTimeout(() => {
+
+    document.getElementById(
+      "race"
+    ).style.display = "none";
+
+    document.getElementById(
+      "victory"
+    ).style.display = "block";
+
+
+    /* Show winning car */
+
+    document.getElementById(
+      "winningCar"
+    ).src = images[winner];
+
+
+    /* Player won */
+
+    if (winner === chosenCar) {
+
+      const winnings =
+        bet * odds[chosenCar];
+
+      money += winnings;
+
+      document.getElementById(
+        "moneyAmount"
+      ).textContent = money;
+
+      document.getElementById(
+        "victoryTitle"
+      ).textContent =
+        "🏆 YOU WON! 🏆";
+
+      document.getElementById(
+        "result"
+      ).textContent =
+        "CAR " +
+        (winner + 1) +
+        " WON! YOU WON $" +
+        winnings +
+        "! 💰";
+
+    }
+
+    /* Player lost */
+
+    else {
+
+      document.getElementById(
+        "victoryTitle"
+      ).textContent =
+        "💀 YOU LOST!";
+
+      document.getElementById(
+        "result"
+      ).textContent =
+        "CAR " +
+        (winner + 1) +
+        " WON! You bet $" +
+        bet +
+        " on CAR " +
+        (chosenCar + 1) +
+        ".";
+
+    }
+
+  }, 3600);
+
+}
+
+
+/* =========================
+   BET AGAIN
+========================= */
+
+function goBetting() {
+
+  document.getElementById(
+    "victory"
+  ).style.display = "none";
+
+  document.getElementById(
+    "race"
+  ).style.display = "none";
+
+  document.getElementById(
+    "betScreen"
+  ).style.display = "block";
+
+  document.getElementById(
+    "moneyAmount"
+  ).textContent = money;
+
+}
+
+</script>
+
+</body>
+</html>
